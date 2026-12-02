@@ -1,11 +1,12 @@
-import { getRepositories, type GitHubRepository } from '$lib/github';
+import type { PageLoad } from './$types';
+import type { GitHubRepository } from '$lib/github';
 
 export interface DashboardData {
   repositories: GitHubRepository[];
   error: string | null;
 }
 
-export const load = async ({ fetch }): Promise<DashboardData> => {
+export const load: PageLoad = async ({ fetch }) => {
   try {
     const response = await fetch(
       'https://api.github.com/users/z1won/repos?sort=updated&per_page=100&type=owner',
