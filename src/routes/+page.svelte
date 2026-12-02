@@ -17,8 +17,8 @@
     { label: 'Activity', detail: 'Recent contributions', href: 'https://github.com/z1won?tab=overview', icon: '↗' }
   ];
 
-  $: totalStars = data.repositories.reduce((sum, repo) => sum + repo.stargazers_count, 0);
-  $: totalForks = data.repositories.reduce((sum, repo) => sum + repo.forks_count, 0);
+  let totalStars = $derived(data.repositories.reduce((sum, repo) => sum + repo.stargazers_count, 0));
+  let totalForks = $derived(data.repositories.reduce((sum, repo) => sum + repo.forks_count, 0));
 </script>
 
 <svelte:head>
