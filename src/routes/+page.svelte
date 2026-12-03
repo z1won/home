@@ -125,7 +125,7 @@
               {:else}
                 <div class="pages-link unavailable"><span>Pages not enabled</span></div>
               {/if}
-            </a>
+            </article>
           {/each}
         </div>
       {/if}
