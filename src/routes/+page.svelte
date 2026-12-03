@@ -105,7 +105,7 @@
       {:else}
         <div class="project-grid">
           {#each data.repositories.slice(0, 6) as repo}
-            <a class="project-card" href={repo.html_url} target="_blank" rel="noreferrer">
+            <article class="project-card">
               <div class="project-head"><span class="repo-icon">◈</span><span class="project-arrow">↗</span></div>
               <h3>{repo.name}</h3>
               <p>{repo.description || 'No description provided yet.'}</p>
