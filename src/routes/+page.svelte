@@ -115,6 +115,16 @@
                 <span>↻ {repo.forks_count}</span>
               </div>
               <div class="updated">Updated {formatRelativeDate(repo.updated_at)}</div>
+              {#if repo.has_pages}
+                <div class="pages-link" onclick={(event) => event.stopPropagation()}>
+                  <span class="pages-status"><i></i> GitHub Pages</span>
+                  <a href={repo.homepage || `https://z1won.github.io/${repo.name}/`} target="_blank" rel="noreferrer" onclick={(event) => event.stopPropagation()}>
+                    Open live site <span>↗</span>
+                  </a>
+                </div>
+              {:else}
+                <div class="pages-link unavailable"><span>Pages not enabled</span></div>
+              {/if}
             </a>
           {/each}
         </div>
