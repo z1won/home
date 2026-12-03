@@ -118,7 +118,7 @@
               {#if repo.has_pages}
                 <div class="pages-link" onclick={(event) => event.stopPropagation()}>
                   <span class="pages-status"><i></i> GitHub Pages</span>
-                  <a href={repo.homepage || `https://z1won.github.io/${repo.name}/`} target="_blank" rel="noreferrer" onclick={(event) => event.stopPropagation()}>
+                  <a href={repo.homepage || (repo.name === 'z1won.github.io' ? 'https://z1won.github.io/' : `https://z1won.github.io/${repo.name}/`)} target="_blank" rel="noreferrer" onclick={(event) => event.stopPropagation()}>
                     Open live site <span>↗</span>
                   </a>
                 </div>
