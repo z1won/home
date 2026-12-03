@@ -10,6 +10,8 @@ export interface GitHubRepository {
   updated_at: string;
   fork: boolean;
   archived: boolean;
+  has_pages: boolean;
+  homepage: string | null;
 }
 
 const API = 'https://api.github.com';
